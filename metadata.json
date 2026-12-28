@@ -1,0 +1,6 @@
+{
+  "name": "Synapitory",
+  "description": "Supplier Intelligence and Supply Chain Risk Forecasting platform helping organizations map supplier networks, monitor performance, and manage operational risks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

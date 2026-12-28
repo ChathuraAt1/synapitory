@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #FFAE28;
+  --color-brand-deep-orange: #F96501;
+  --color-brand-navy: #08165A;
+  --color-brand-surface: #F2F2F2;
+  --color-brand-ink: #2B3142;
+  --color-brand-muted: #5C6275;
+  --color-brand-line: #E2E5EC;
+
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F2F2F2;
+    color: #2B3142;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F2F2F2;
+    color: #2B3142;
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #08165A;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(255, 174, 40, 0.32);
+    color: #08165A;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F96501;
+    outline-offset: 2px;
+  }
+}
+
+/* Fluid Editorial Typography */
+.display-hero {
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+.display-section {
+  font-size: clamp(1.85rem, 3.6vw, 3.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.display-statement {
+  font-size: clamp(1.3rem, 2.35vw, 2.1rem);
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+/* Masked line entrance */
+.line-mask {
+  overflow: hidden;
+  display: block;
+  padding-top: 0.04em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.line-mask-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Smooth keyframes (GPU compositor only) */
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatSubtleAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes barScaleUp {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flowStroke {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.float-gentle {
+  animation: floatSubtle 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.float-gentle-alt {
+  animation: floatSubtleAlt 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.panel-enter {
+  animation: panelSlideIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.demo-bar-anim {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: barScaleUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.svg-flow-line {
+  stroke-dasharray: 5 8;
+  animation: flowStroke 2.6s linear infinite;
+}
+
+/* Smooth FAQ accordion using grid-template-rows */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Demo 3D perspective stage */
+.demo-stage {
+  perspective: 1800px;
+}
+
+.demo-frame {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Footer watermark supply-pipeline flow sweep */
+@keyframes supplyFlowSweep {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.9;
+  }
+  45% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+  60% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0% 0 100%);
+    opacity: 0.9;
+  }
+}
+
+.footer-supply-sweep {
+  animation: supplyFlowSweep 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  will-change: clip-path;
+}
+
+/* Lenis integration hygiene */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .float-gentle,
+  .float-gentle-alt,
+  .panel-enter,
+  .demo-bar-anim,
+  .svg-flow-line,
+  .footer-supply-sweep {
+    animation: none !important;
+  }
+
+  .accordion-panel {
+    transition: none !important;
+  }
+}
+
+/* From Uiverse.io by Gaurav-WebDev - https://uiverse.io/Gaurav-WebDev/tall-mayfly-60 */
+/* MIT License, Copyright (c) Gaurav-WebDev (Gaurav Sharma) */
+.header-cta-uiverse {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  background-color: transparent;
+  cursor: pointer;
+  border: 2px solid #08165A;
+  overflow: hidden;
+  border-radius: 30px;
+  color: #08165A;
+  font-family: var(--font-display);
+  transition: all 0.5s ease-in-out;
+}
+
+.header-cta-uiverse-txt {
+  position: relative;
+  z-index: 1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.header-cta-uiverse::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: all 0.5s ease-in-out;
+  background-color: #F96501;
+  border-radius: 30px;
+  visibility: hidden;
+  height: 10px;
+  width: 10px;
+  z-index: -1;
+}
+
+.header-cta-uiverse:hover {
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.header-cta-uiverse:hover::after {
+  visibility: visible;
+  transform: scale(100) translateX(2px);
+}
